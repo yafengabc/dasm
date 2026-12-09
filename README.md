@@ -247,3 +247,7 @@ go test ./...
 测试覆盖三套架构解码、四种容器 loader、函数发现与 CFG/xref、render 渲染，
 以及端到端：构建真实 CLI 后交叉编译 ELF/PE/Mach-O 样本冒烟，并以子进程驱动
 `dasm mcp` 完整走 initialize → tools/list → tools/call。
+
+## License
+
+MIT，详见 [LICENSE](LICENSE)。
