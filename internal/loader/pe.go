@@ -6,7 +6,7 @@ import (
 	"os"
 	"sort"
 
-	"github.com/tinyagent/dasm/internal/arch"
+	"github.com/yafengabc/dasm/internal/arch"
 )
 
 func loadPE(path string, isa arch.ISA, base uint64) (*Image, error) {

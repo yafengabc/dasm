@@ -4,8 +4,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/tinyagent/dasm/internal/arch"
-	"github.com/tinyagent/dasm/internal/loader"
+	"github.com/yafengabc/dasm/internal/arch"
+	"github.com/yafengabc/dasm/internal/loader"
 )
 
 // ErrNoMatch is returned when an address does not resolve to code.

@@ -3,7 +3,7 @@ package analyzer
 import (
 	"sort"
 
-	"github.com/tinyagent/dasm/internal/arch"
+	"github.com/yafengabc/dasm/internal/arch"
 )
 
 // analyseFunctions runs recursive descent over every pending seed, expanding the

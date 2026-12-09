@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/tinyagent/dasm/internal/arch"
-	"github.com/tinyagent/dasm/internal/loader"
+	"github.com/yafengabc/dasm/internal/arch"
+	"github.com/yafengabc/dasm/internal/loader"
 )
 
 // TestArm64Prologue checks the frame setups arm64Prologue recognises. The

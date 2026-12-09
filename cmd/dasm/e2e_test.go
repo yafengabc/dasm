@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tinyagent/dasm/internal/arch"
+	"github.com/yafengabc/dasm/internal/arch"
 )
 
 var (

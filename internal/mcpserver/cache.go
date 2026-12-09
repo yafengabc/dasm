@@ -5,8 +5,8 @@ import (
 	"os"
 	"sync"
 
-	"github.com/tinyagent/dasm/internal/analyzer"
-	"github.com/tinyagent/dasm/internal/arch"
+	"github.com/yafengabc/dasm/internal/analyzer"
+	"github.com/yafengabc/dasm/internal/arch"
 )
 
 // analysisCache memoises analysis results. Analysing a large binary takes

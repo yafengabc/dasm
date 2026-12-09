@@ -1,4 +1,4 @@
-module github.com/tinyagent/dasm
+module github.com/yafengabc/dasm
 
 go 1.27.3
 

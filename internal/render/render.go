@@ -13,9 +13,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/tinyagent/dasm/internal/analyzer"
-	"github.com/tinyagent/dasm/internal/arch"
-	"github.com/tinyagent/dasm/internal/loader"
+	"github.com/yafengabc/dasm/internal/analyzer"
+	"github.com/yafengabc/dasm/internal/arch"
+	"github.com/yafengabc/dasm/internal/loader"
 )
 
 // hexAddr formats an address for JSON output.

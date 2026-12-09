@@ -10,7 +10,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/tinyagent/dasm/internal/arch"
+	"github.com/yafengabc/dasm/internal/arch"
 )
 
 // fixtureSource is a tiny Go program used to cross-compile real ELF, PE and

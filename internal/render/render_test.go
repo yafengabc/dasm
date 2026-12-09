@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tinyagent/dasm/internal/analyzer"
-	"github.com/tinyagent/dasm/internal/arch"
-	"github.com/tinyagent/dasm/internal/loader"
+	"github.com/yafengabc/dasm/internal/analyzer"
+	"github.com/yafengabc/dasm/internal/arch"
+	"github.com/yafengabc/dasm/internal/loader"
 )
 
 // fakeResult builds a small in-memory analysis result.

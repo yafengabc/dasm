@@ -15,7 +15,7 @@
 需要 Go 1.27+（`go.mod` 声明 `go 1.27.3`）。
 
 ```bash
-git clone https://github.com/tinyagent/dasm
+git clone https://github.com/yafengabc/dasm
 cd dasm
 go install ./cmd/dasm
 ```

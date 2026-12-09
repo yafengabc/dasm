@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/tinyagent/dasm/internal/analyzer"
-	"github.com/tinyagent/dasm/internal/arch"
-	"github.com/tinyagent/dasm/internal/render"
+	"github.com/yafengabc/dasm/internal/analyzer"
+	"github.com/yafengabc/dasm/internal/arch"
+	"github.com/yafengabc/dasm/internal/render"
 )
 
 // toolDef is one entry of tools/list.

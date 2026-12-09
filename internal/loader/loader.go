@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/tinyagent/dasm/internal/arch"
+	"github.com/yafengabc/dasm/internal/arch"
 )
 
 // Section is a loaded memory region.

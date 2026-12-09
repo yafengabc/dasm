@@ -9,10 +9,10 @@ import (
 	"os"
 	"strings"
 
-	"github.com/tinyagent/dasm/internal/analyzer"
-	"github.com/tinyagent/dasm/internal/arch"
-	"github.com/tinyagent/dasm/internal/mcpserver"
-	"github.com/tinyagent/dasm/internal/render"
+	"github.com/yafengabc/dasm/internal/analyzer"
+	"github.com/yafengabc/dasm/internal/arch"
+	"github.com/yafengabc/dasm/internal/mcpserver"
+	"github.com/yafengabc/dasm/internal/render"
 )
 
 const usage = `dasm - AI-native disassembler
