@@ -57,6 +57,14 @@ func (r *Result) buildFunction(f *Function) {
 		terminated := false
 
 		for !terminated && total < maxInsns {
+			// The block may run into another block that was queued earlier (a
+			// branch target) but not yet decoded. Keeping going would emit that
+			// block's prefix twice, producing overlapping blocks and duplicate
+			// instruction rows. Cut the block here and let the queue own it.
+			if addr != start && (blockStarts[addr] || visited[addr]) {
+				f.Edges = append(f.Edges, Edge{From: start, To: addr, Kind: EdgeFall})
+				break
+			}
 			b, ok := im.Read(addr, 16)
 			if !ok || len(b) == 0 {
 				break

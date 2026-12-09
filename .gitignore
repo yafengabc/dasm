@@ -7,6 +7,11 @@
 /dasm.exe
 /dist/
 
+# Local verification fixtures: cross-compiled ELFs, probe binaries, reports
+/clang-elf-check/
+/demo-*.json
+/demo-*.txt
+
 # Editor / OS noise
 .DS_Store
 Thumbs.db

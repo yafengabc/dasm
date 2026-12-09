@@ -70,6 +70,10 @@ func TestRISCV32Encodings(t *testing.T) {
 		{"c.jal +0x600", "0125", 2, FlowCall, 0x1600, true},
 		{"c.jal +2", "0920", 2, FlowCall, 0x1002, true},
 		{"c.jal -4", "f53f", 2, FlowCall, 0xffc, true},
+		// riscv64asm reports the C.J Simm doubled (it stores the displacement in
+		// units of 2), which put the target 4 bytes past the real one. Decode
+		// from the encoding instead: 0xa011 is `c.j +4`.
+		{"c.j +4", "11a0", 2, FlowJump, 0x1004, true},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -85,5 +89,18 @@ func TestRISCV32Encodings(t *testing.T) {
 					ins.Target, ins.HasTarget, tc.target, ins.Text)
 			}
 		})
+	}
+}
+
+// TestRISCV64CompressedJump pins the same encoding on RV64, where the library
+// decodes it as `JAL x0, 8`; the address and the rendered text must both use the
+// real 2-byte displacement.
+func TestRISCV64CompressedJump(t *testing.T) {
+	ins := mustDecode(t, RISCV64, "11a0", 0x1125e)
+	if ins.Op != "c.j" || ins.Text != "c.j 0x11262" {
+		t.Errorf("op/text = %q %q, want c.j 0x11262", ins.Op, ins.Text)
+	}
+	if ins.Flow != FlowJump || ins.Target != 0x11262 || !ins.HasTarget {
+		t.Errorf("flow=%q target=%#x ok=%v, want jump 0x11262", ins.Flow, ins.Target, ins.HasTarget)
 	}
 }

@@ -130,6 +130,20 @@ func (d *riscvDecoder) Decode(buf []byte, addr uint64) (Insn, error) {
 			out.Target, out.HasTarget = targetImm(), true
 		}
 	case "JAL", "C_JAL", "C_J":
+		// riscv64asm renders the 2-byte C.J as `JAL x0, 8` and reports a Simm
+		// that is already the byte displacement doubled (the encoder stores it
+		// in units of 2). Taking its Imm at face value put every c.j target 4
+		// bytes past the real one. Recompute from the encoding instead; the
+		// scattered-immediate layout is the same one C.JAL uses above.
+		if inst.Len == 2 && len(buf) >= 2 {
+			hw := binary.LittleEndian.Uint16(buf[:2])
+			if hw&0xE003 == 0xA001 && hw&0x1000 == 0 {
+				imm = riscvCJOffset(hw)
+				hasImm = true
+				out.Op = "c.j"
+				out.Text = fmt.Sprintf("c.j %#x", uint64(int64(addr)+imm))
+			}
+		}
 		// JAL writes the return address into rd: rd=x0 discards it (a plain
 		// jump), any other rd (conventionally x1/x5) makes it a call. C_JAL is
 		// always a call because it hardwires rd=ra; C_J never writes rd.

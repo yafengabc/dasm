@@ -181,6 +181,17 @@ func AnalyzeImage(im *loader.Image, opts Options) (*Result, error) {
 	if err != nil {
 		return nil, err
 	}
+	// x/arch decoders read the byte stream as little endian. A big-endian ARM
+	// image therefore decoded into plausible garbage; swap the instruction
+	// units on the way in instead of silently reporting wrong mnemonics.
+	if im.Endian == "big" {
+		switch im.Arch {
+		case arch.ARM32:
+			dec = byteSwapDecoder{inner: dec, unit: 4}
+		case arch.Thumb:
+			dec = byteSwapDecoder{inner: dec, unit: 2}
+		}
+	}
 	res := &Result{
 		Image:      im,
 		Entry:      im.Entry,
