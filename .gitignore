@@ -1,0 +1,13 @@
+# Agent scratch space: backups, caches, probe binaries, vendored python and
+# cross-compiled fixtures. Nothing here is part of the source tree.
+.agent/
+
+# Build output
+/dasm
+/dasm.exe
+/dist/
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.swp
